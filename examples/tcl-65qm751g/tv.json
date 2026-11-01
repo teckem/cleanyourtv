@@ -1,0 +1,6 @@
+{
+  "tv": "TCL 65QM751G (QM7, Smart TV Pro, G08)",
+  "os": "Google TV / Android 12",
+  "brand": "TCL",
+  "notes": "STT2.230203.001: TCL diagnostics, account prompts, home promotions, partner auto-installs, Google feedback and setupwraith disabled; launcherx re-enabled for Accounts, custom launcher reached through stock_home_redirect; gear keycode 4077 with HomeKeyService costs held-volume repeat; ttvs kept for firmware updates, streaming apps and Chromecast kept; Wi-Fi and disabled packages checked after reboots, list rechecked eight days after application"
+}

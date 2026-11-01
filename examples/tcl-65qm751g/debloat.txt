@@ -1,0 +1,53 @@
+# TCL 65QM751G (QM7, G08, reports "Smart TV Pro"), Google TV / Android 12 (SDK 31), firmware STT2.230203.001 release-keys
+# Tested on one Wi-Fi-connected set. Applied 24 October 2026; the same nine packages were still
+# disabled on 1 November 2026, including after reboots and the launcher update from 2.7 to 3.2.
+# Owner confirmed Home, Settings, Inputs, app buttons, Accounts, video playback and Chromecast on 1 November.
+# This is the 65-inch Android 12 unit, not the 75QM751G Android 14/AU14 report.
+#
+# Apply: TV_HOST=<tv ip> tools/disable.sh examples/tcl-65qm751g/debloat.txt
+# Undo:  TV_HOST=<tv ip> tools/restore.sh examples/tcl-65qm751g/debloat.txt com.google.android.apps.tv.launcherx
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# Stock launcher: com.google.android.apps.tv.launcherx, KEPT ENABLED for Accounts & sign-in.
+# Live TV / HDMI app: com.tcl.tv. Keep com.tcl.tvinput, com.tcl.dashboard, com.tcl.suspension,
+# com.tcl.autopair, Bluetooth/remote services, the keyboard, Play Store and Play Services.
+# Streaming apps, Google Assistant, Chromecast, AirPlay, USB media and firmware updates were kept.
+# com.tcl.ttvs is also the firmware updater on this unit, so it stays enabled.
+#
+# Launcher notes:
+# - launcherx was initially disabled, but Accounts stopped opening. Re-enabling it restored Accounts.
+#   stock_home_redirect "com.google.android.apps.tv.launcherx" with HomeKeyService keeps the custom
+#   launcher accessible through Home while the stock launcher supplies Accounts and remote app buttons.
+# - The real remote's gear sends Android keycode 4077, scancode 561 (not keycode 83 on this set).
+#   settings_key_keycodes [4077] with HomeKeyService opens Settings. With that helper bound, holding
+#   volume moves one step per press; turning it off restores continuous volume. The owner chose the gear.
+# - After a reboot Google TV may show its profile chooser; Home returns to the custom launcher.
+#
+# Wi-Fi / setupwraith: install and confirm the custom launcher before disabling setupwraith below.
+# On this set the saved networks belonged to android.uid.system, not setupwraith. Check yours with
+# dumpsys wifi before applying: disabling a setupwraith-owned network's creator deletes that network.
+# If setupwraith owns it, forget and rejoin Wi-Fi in TV Settings first; do not bypass the script's guard.
+# Chromecast discovery and playback were confirmed after setupwraith was disabled on this unit;
+# do not assume this holds on another firmware (see docs/TROUBLESHOOTING.md).
+
+# TCL diagnostics and account prompts
+com.tcl.logkit                         # log collection/upload
+com.tcl.usercenter                     # TCL account service; Google accounts remain available through launcherx
+
+# TCL home recommendations, customisation and promotional messages
+com.tcl.tv.tclhome_passive
+com.tcl.partnercustomizer
+com.tcl.messagebox
+
+# Partner auto-install services and feedback
+com.tcl.smartlink.core                 # TCL partner app installation service
+android.autoinstalls.config.google.gtvpai
+com.google.android.feedback
+
+# Google TV setup wizard: only after the launcher and Wi-Fi checks above
+com.google.android.tungsten.setupwraith
+
+# Deliberately kept / re-enabled
+# com.google.android.apps.tv.launcherx  # re-enabled for Accounts; stock_home_redirect keeps the custom Home
+# com.tcl.ttvs                         # kept for firmware updates, despite its other tracking/content roles
+# com.google.android.apps.mediashell   # kept for Chromecast
